@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Guzal Estetika — Kosmetologiya va Hijoma kurslari (Andijon)</title>
+  <meta name="description" content="Guzal Estetika — Andijon. Kosmetologiya, Hijoma, Lazer epilatsiya, Mezoterapiya, Boteks va chistka kurslari. Sertifikat va amaliy mashg'ulotlar." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --navy:#0B1E3C;
+      --gold:#D4AF37;
+      --white:#ffffff;
+      --muted:#9aa3b2;
+      --card:#0f2746;
+      --maxW:1200px;
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;color:var(--white);background:linear-gradient(180deg,var(--navy) 0%, #07122a 100%);-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .container{width:92%;max-width:var(--maxW);margin:0 auto;padding:0 8px}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:60;background:rgba(11,30,60,0.6);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:64px;height:64px;object-fit:cover;border-radius:12px;border:2px solid rgba(212,175,55,0.12);background:linear-gradient(135deg,var(--navy),#07122a)}
+    .brand-title{font-family:'Playfair Display',serif;font-size:18px;margin:0}
+    .brand-sub{margin:0;font-size:12px;color:var(--muted)}
+    nav.nav{display:flex;gap:18px;align-items:center}
+    nav.nav a{font-weight:600;text-decoration:none;opacity:0.95}
+    .contacts{text-align:right;font-size:13px;color:var(--white)}
+    .mobile-toggle{display:none;background:none;border:0;color:var(--white);font-size:22px}
+
+    /* Hero */
+    .hero{padding:36px 0 10px;position:relative}
+    .hero-inner{display:grid;grid-template-columns:1fr 460px;gap:28px;align-items:center}
+    .eyebrow{color:var(--gold);font-weight:700;margin:0 0 8px}
+    .hero-title{font-family:'Playfair Display',serif;font-size:34px;margin:0 0 10px;line-height:1.05}
+    .hero-lead{color:var(--muted);max-width:560px;margin-bottom:16px}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+    .btn-gold{background:linear-gradient(90deg,var(--gold),#f1d88f);color:var(--navy)}
+    .btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--white)}
+
+    /* Hero image wrapper - 9:16 container */
+    .hero-image-wrap{
+      width:100%;
+      max-width:480px;
+      aspect-ratio:9/16;
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.04);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.15));
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:8px;
+    }
+    .hero-image-wrap .hero-img{
+      width:100%;
+      height:100%;
+      object-fit:contain;            /* ensure whole head is visible */
+      object-position: top center;   /* align to top so head not cut */
+      transform: scale(0.88);        /* zoom out to avoid cropping */
+      transition:transform .28s ease;
+      display:block;
+      border-radius:10px;
+      background:transparent;
+    }
+    /* Slightly reduce scale on very wide screens to avoid crop */
+    @media (min-width:1400px){
+      .hero-image-wrap .hero-img{transform:scale(0.8)}
+    }
+
+    /* Cards / Courses */
+    .section{padding:44px 0}
+    .section-title{font-family:'Playfair Display',serif;font-size:26px;margin:0 0 8px}
+    .section-sub{color:var(--muted);margin:0 0 18px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:rgba(255,255,255,0.03);border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.03);backdrop-filter:blur(6px)}
+    .card img{width:100%;height:180px;object-fit:cover;border-radius:8px;margin-bottom:10px}
+    .card h4{margin:6px 0;color:var(--gold)}
+    .card p{color:var(--muted);font-size:14px;margin:0 0 8px}
+
+    /* Course detail blocks */
+    .course-detail{background:rgba(255,255,255,0.02);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);margin-bottom:16px}
+    .course-detail h3{margin:0 0 6px;color:var(--gold)}
+    .course-detail p{margin:6px 0;color:var(--white)}
+
+    /* Footer */
+    footer{padding:28px 0;border-top:1px solid rgba(255,255,255,0.03);margin-top:10px}
+    .footer-grid{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;justify-content:space-between}
+    .footer-grid div{min-width:200px}
+    .copyright{text-align:center;color:var(--muted);margin-top:14px;font-size:13px}
+
+    /* Responsive adjustments */
+    @media (max-width:1100px){
+      .hero-inner{grid-template-columns:1fr 360px}
+      .cards{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:800px){
+      .header-inner{gap:10px;padding:10px 0}
+      nav.nav{display:none}
+      .mobile-toggle{display:block}
+      .hero-inner{grid-template-columns:1fr;text-align:center}
+      .hero-image-wrap{max-width:360px;margin:14px auto}
+      .cards{grid-template-columns:1fr}
+      .contacts{display:none}
+      .footer-grid{flex-direction:column}
+    }
+
+    /* small visual tweaks */
+    .muted{color:var(--muted);font-size:14px}
+    .small{font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <!-- Logo (you provided your images) -->
+        <img class="logo" src="https://i.ibb.co/8LVHgBfz/8LVHgBfz.jpg" alt="Guzal Estetika logotip">
+        <div>
+          <div class="brand-title">Guzal Estetika</div>
+          <div class="brand-sub small">Kosmetologiya va Hijoma kurslari — Andijon</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#services">Xizmatlar</a>
+        <a href="#courses">Kurslar</a>
+        <a href="#contact">Kontakt</a>
+      </nav>
+
+      <div class="contacts">
+        <div>📞 <a href="tel:+998972322030">+998 97 232 20 30</a></div>
+        <div>📞 <a href="tel:+998955444744">+998 95 544 47 44</a></div>
+      </div>
+
+      <button class="mobile-toggle" aria-label="Ochish" onclick="document.body.classList.toggle('nav-open')">☰</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div>
+        <div class="eyebrow">Andijon shahar, Semashko ko‘chasi</div>
+        <h1 id="hero-title" class="hero-title">Zamonaviy go‘zallik san’ati va kosmetologiya kurslari</h1>
+        <p class="hero-lead">Kosmetologiya xizmatlari — teri parvarishi, soch va estetik muolajalar. Amaliy va nazariy ta’lim birgalikda. Mobil va planshet uchun mos.</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="https://instagram.com/Guzal_estetik" target="_blank" rel="noopener">Instagram</a>
+          <a class="btn btn-outline" href="https://t.me/Guzal_estetik" target="_blank" rel="noopener">Telegram</a>
+        </div>
+      </div>
+
+      <div class="hero-image-wrap" aria-hidden="false">
+        <!-- cosmetolog image: scaled out so head is not cut -->
+        <img class="hero-img" src="https://i.ibb.co/C38pcgj3/C38pcgj3.jpg" alt="Kosmetolog (Guzal Estetika)">
+      </div>
+    </div>
+  </section>
+
+  <!-- Services (cards using your provided images) -->
+  <section id="services" class="section">
+    <div class="container">
+      <h2 class="section-title">Tanlangan Xizmatlar</h2>
+      <p class="section-sub muted">Siz bergan rasmlar asosida namunaviy xizmat kartalari.</p>
+
+      <div class="cards" role="list">
+        <article class="card" role="listitem">
+          <img src="https://i.ibb.co/PsBx97gX/PsBx97gX.jpg" alt="Lazer epilatsiya">
+          <h4>Lazer epilatsiya</h4>
+          <p class="muted">Samarali va xavfsiz sochdan xalos qilish xizmatlari.</p>
+        </article>
+
+        <article class="card" role="listitem">
+          <img src="https://i.ibb.co/S7XJt6BD/S7XJt6BD.jpg" alt="Chistka (Yuz tozalash)">
+          <h4>Yuz tozalash (Chistka)</h4>
+          <p class="muted">Tozalash, peeling va yuzni tiklash jarayonlari.</p>
+        </article>
+
+        <article class="card" role="listitem">
+          <img src="https://i.ibb.co/xtV80Qhz/xtV80Qhz.jpg" alt="Boteks">
+          <h4>Boteks</h4>
+          <p class="muted">Teri silliqligi va yosharish uchun zamonaviy muolaja.</p>
+        </article>
+
+        <article class="card" role="listitem">
+          <img src="https://i.ibb.co/pBKgygWG/pBKgygWG.jpg" alt="Mezoterapiya">
+          <h4>Mezoterapiya</h4>
+          <p class="muted">Estetik va qayta tiklovchi protseduralar.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses details (Kosmetologiya + Hijoma) -->
+  <section id="courses" class="section">
+    <div class="container">
+      <h2 class="section-title">Kurslar</h2>
+      <p class="section-sub muted">Siz so‘ragan to‘liq kurs tavsifi (narh va sanasiz).</p>
+
+      <div class="course-detail" id="kosmetologiya">
+        <h3>1) Kosmetologiya (Professional kosmetolog)</h3>
+        <p><strong>Qisqacha:</strong> Zamonaviy nazariya va amaliy mashgʻulotlar orqali teri turlari, yuz parvarishi, mezoterapiya, PRP, kosmetik protseduralar va mijoz bilan ishlash texnikalari o‘rgatiladi.</p>
+        <p><strong>Davomiylik:</strong> 3 oy (haftada 2–3 marta — 48 soat amaliy + 32 soat nazariya) — moslashtiriladi.</p>
+        <p><strong>Amaliy mashg‘ulotlar:</strong> Ha — real mijozlar ustida amaliyot (mentor nazorati ostida), laboratoriya mashgʻulotlari va case-study.</p>
+        <p><strong>Sertifikat:</strong> Ha — kurs yakunida rasmiy sertifikat va amaliy ish baholash varaqasi beriladi.</p>
+        <p><strong>Ish imkoniyatlari:</strong> Salonda kosmetolog, klinikada yordamchi, mobil xizmat ko‘rsatuvchi (freelance) yoki kosmetik mahsulotlar distribyutori sifatida ishga joylashish uchun tayyorlanasiz. Biz hamkor salonlar bilan ishga joylashtirishda yordam beramiz.</p>
+        <p><strong>Talablar:</strong> Minimal tibbiy bilim yoki o‘rta maxsus maktab diplom + yoshi 18+.</p>
+        <p class="small muted"><em>Roʻyxatdan oʻtish / savol:</em> Telegram/Instagram yoki telefon orqali bogʻlaning.</p>
+      </div>
+
+      <div class="course-detail" id="hijoma">
+        <h3>2) Hijoma (Misr yoʻnalishi)</h3>
+        <p><strong>Qisqacha:</strong> Anʼanaviy va zamonaviy hijoma usullari, gigiena, kontrendikatsiyalar, mijozga maslahat va terapiya yakunlarini baholash.</p>
+        <p><strong>Davomiylik:</strong> 4 hafta (haftada 2–3 mashgʻulot, jami 24–32 dars) — nazariya + amaliy.</p>
+        <p><strong>Amaliy mashg‘ulotlar:</strong> Ha — nazorat ostida haqiqiy sessiyalar, sterilizatsiya va xavfsizlik mashqlari.</p>
+        <p><strong>Sertifikat:</strong> Ha — hijoma bo‘yicha amaliy sertifikat va gigiena attestati.</p>
+        <p><strong>Ish imkoniyatlari:</strong> Maxsus klinikalar, muolaja kabinetlari, mustaqil xizmat yoki spa markazlarida ishlash imkoniyati.</p>
+        <p><strong>Talablar:</strong> Ochiq fikr, gigienaga rioya qilish; tibbiy asoslar bilimlari afzallik.</p>
+        <p class="small muted"><em>Roʻyxatdan oʻtish / savol:</em> Telegram yoki telefon orqali soʻrashingiz mumkin.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Footer -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Guzal Estetika</h4>
+          <p class="muted">Kosmetologiya va Hijoma kurslari markazi</p>
+          <p>📍 <strong>Manzil:</strong> Andijon shahar, Semashko ko‘chasi</p>
+        </div>
+        <div>
+          <h4>Bog‘lanish</h4>
+          <p>📞 <a href="tel:+998972322030">+998 97 232 20 30</a></p>
+          <p>📞 <a href="tel:+998955444744">+998 95 544 47 44</a></p>
+          <p>💬 <a href="https://t.me/Guzal_estetik" target="_blank" rel="noopener">@Guzal_estetik</a></p>
+        </div>
+        <div>
+          <h4>Onlayn</h4>
+          <p><a href="https://instagram.com/Guzal_estetik" target="_blank" rel="noopener">Instagram</a></p>
+          <p class="small muted">Sahifa mobil, planshet va desktop (Windows) uchun moslashtirilgan.</p>
+        </div>
+      </div>
+
+      <div class="copyright">
+        © 2025 Guzal Estetika — Barcha huquqlar himoyalangan.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // small safety: if hero image fails, try direct backup paths or fallback
+    (function(){
+      const hero = document.querySelector('.hero-img');
+      hero.addEventListener('error',()=>{
+        // try lowercase variant if server has different filename
+        hero.src = 'https://i.ibb.co/C38pcgj3/C38pcgj3.jpg';
+      });
+    })();
+  </script>
+</body>
+</html>
